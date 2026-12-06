@@ -82,17 +82,31 @@ def render(result: dict[str, Any]) -> str:
             lines.append(f"        size {_fmt_vec(bbox['size'])} m")
         if result["nodeCount"]:
             lines.append("  nodes:")
-            for node in result["nodes"][:24]:
-                indent = "    "
-                depth = 0
-                parent = node.get("parent")
-                while parent is not None and depth < 6:
-                    depth += 1
-                    parent = result["nodes"][parent].get("parent") if parent < len(result["nodes"]) else None
+            nodes = result["nodes"]
+            scene_index = result.get("defaultScene")
+            if scene_index is not None and 0 <= scene_index < len(result["scenes"]):
+                roots = result["scenes"][scene_index]["rootNodes"]
+            else:
+                roots = [node["index"] for node in nodes if node.get("parent") is None]
+            budget = 24
+            shown = 0
+
+            def walk(index: int, depth: int) -> None:
+                nonlocal budget, shown
+                if budget <= 0 or index >= len(nodes):
+                    return
+                node = nodes[index]
                 extra = f" -> {node['meshName']}" if node.get("meshName") else ""
-                lines.append(f"{indent}{'  ' * depth}{node['name']}{extra}")
-            if result["nodeCount"] > 24:
-                lines.append(f"      … {result['nodeCount'] - 24} more (use --json for all)")
+                lines.append("    " + "  " * min(depth, 6) + f"{node['name']}{extra}")
+                budget -= 1
+                shown += 1
+                for child in node.get("children") or []:
+                    walk(child, depth + 1)
+
+            for root in roots:
+                walk(root, 0)
+            if shown < result["nodeCount"]:
+                lines.append(f"      … {result['nodeCount'] - shown} more (use --json for all)")
         if result["animations"]:
             lines.append("  animations:")
             for anim in result["animations"]:
