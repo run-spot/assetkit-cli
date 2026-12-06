@@ -119,7 +119,7 @@ class Catalog:
     def suggest(self, query: str, limit: int = 5) -> list[str]:
         import difflib
 
-        return difflib.get_close_matches(query.lower(), [p.slug for p in self.packs], n=limit, cutoff=0.4)
+        return difflib.get_close_matches(query.lower(), [p.slug for p in self.packs], n=limit, cutoff=0.6)
 
     def search(self, query: str, kind: str | None = None, pack: str | None = None, limit: int = 20) -> list[dict[str, Any]]:
         """Rank packs (and asset names inside them) against a free-text query."""
