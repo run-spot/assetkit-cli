@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install --upgrade pip
+      - run: pip install -e .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -t . -v
+      - name: Byte-compile
+        run: python -m compileall -q src scripts
+      - name: CLI smoke test
+        run: |
+          assetkit --version
+          assetkit packs --json > packs.json
+          python -c "import json; d=json.load(open('packs.json')); assert d['count'] >= 80, d['count']; print(d['kinds'])"
+          assetkit search rocket --json > search.json
+          python -c "import json; d=json.load(open('search.json')); assert d['results'][0]['slug']=='space-kit'"
+
+  live:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Live fetch from kenney.nl
+        env:
+          ASSETKIT_LIVE: "1"
+        run: python -m unittest tests.test_live -v
