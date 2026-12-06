@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="588" viewBox="0 0 640 588" role="img" aria-label="assetkit terminal session: search, fetch, and inspect a CC0 rocket model">
+  <rect width="640" height="588" rx="14" fill="#0B1020"/>
+  <path d="M0 14a14 14 0 0 1 14-14h612a14 14 0 0 1 14 14v26H0z" fill="#151B2E"/>
+  <circle cx="22" cy="20" r="5.5" fill="#FF5F57"/>
+  <circle cx="41" cy="20" r="5.5" fill="#FEBC2E"/>
+  <circle cx="60" cy="20" r="5.5" fill="#28C840"/>
+  <text x="320" y="24" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" text-anchor="middle">assetkit — real CC0 assets, zero AI</text>
+  <rect x="0.5" y="0.5" width="639" height="587" rx="14" fill="none" stroke="#232B45"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13">
+    <text x="26" y="84" fill="#7EE787" font-weight="600" xml:space="preserve">$ assetkit search rocket</text>
+    <text x="26" y="104" fill="#79C0FF" font-weight="400" xml:space="preserve">3d    space-kit                  Space Kit</text>
+    <text x="26" y="124" fill="#E6EDF3" font-weight="400" xml:space="preserve">      rocket_baseA, rocket_baseB, rocket_finsA, rocket_finsB (+6 more)</text>
+    <text x="26" y="144" fill="#E6EDF3" font-weight="400" xml:space="preserve">      → assetkit fetch space-kit rocket_baseA --out assets</text>
+    <text x="26" y="184" fill="#E6EDF3" font-weight="400" xml:space="preserve">1 result(s) · patterns are substrings or globs (e.g. &#x27;*.glb&#x27;)</text>
+    <text x="26" y="224" fill="#7EE787" font-weight="600" xml:space="preserve">$ assetkit fetch space-kit rocket_top --out assets</text>
+    <text x="26" y="244" fill="#E6EDF3" font-weight="400" xml:space="preserve">Space Kit · space-kit · CC0</text>
+    <text x="26" y="264" fill="#E6EDF3" font-weight="400" xml:space="preserve">  cache hit: ~/.cache/assetkit/zips/…</text>
+    <text x="26" y="284" fill="#E6EDF3" font-weight="400" xml:space="preserve">  2 file(s), 14.6 KB → assets</text>
+    <text x="26" y="304" fill="#E6EDF3" font-weight="400" xml:space="preserve">    rocket_topA.glb  6.4 KB</text>
+    <text x="26" y="324" fill="#E6EDF3" font-weight="400" xml:space="preserve">    rocket_topB.glb  8.2 KB</text>
+    <text x="26" y="344" fill="#E6EDF3" font-weight="400" xml:space="preserve">  CREDITS.md updated</text>
+    <text x="26" y="384" fill="#7EE787" font-weight="600" xml:space="preserve">$ assetkit inspect assets/rocket_topA.glb</text>
+    <text x="26" y="404" fill="#E6EDF3" font-weight="400" xml:space="preserve">rocket_topA.glb  (3d, 6.4 KB)</text>
+    <text x="26" y="424" fill="#E6EDF3" font-weight="400" xml:space="preserve">  glTF 2 · 2 nodes · 1 meshes · 4 materials · 0 animations · 0 skins</text>
+    <text x="26" y="444" fill="#E6EDF3" font-weight="400" xml:space="preserve">  generator: UniGLTF-1.27</text>
+    <text x="26" y="464" fill="#E6EDF3" font-weight="400" xml:space="preserve">  scene: Scene0</text>
+    <text x="26" y="484" fill="#FFA657" font-weight="400" xml:space="preserve">  bbox: min [1.5, 0, 1]  max [2.5, 0.8, 2]</text>
+    <text x="26" y="504" fill="#FFA657" font-weight="400" xml:space="preserve">        size [1, 0.8, 1] m</text>
+    <text x="26" y="524" fill="#E6EDF3" font-weight="400" xml:space="preserve">  nodes:</text>
+    <text x="26" y="544" fill="#E6EDF3" font-weight="400" xml:space="preserve">    tmpParent</text>
+    <text x="26" y="564" fill="#E6EDF3" font-weight="400" xml:space="preserve">      rocket_topA -&gt; Mesh rocket_topA</text>
+  </g>
+</svg>

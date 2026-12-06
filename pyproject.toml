@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "assetkit-cli"
+version = "0.1.0"
+description = "CC0 game & FX assets on demand — 3D models, 2D sprites, particles, and sound FX for coding agents."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Dong-Yeon Lee" }]
+keywords = ["gamedev", "cc0", "assets", "glb", "bevy", "cli", "agents", "kenney"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Games/Entertainment",
+  "Topic :: Multimedia :: Graphics :: 3D Modeling",
+  "Topic :: Multimedia :: Sound/Audio",
+]
+
+[project.scripts]
+assetkit = "assetkit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/run-spot/assetkit-cli"
+Source = "https://github.com/run-spot/assetkit-cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+assetkit = ["data/*.json"]
