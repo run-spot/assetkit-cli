@@ -85,7 +85,14 @@ def render(result: dict[str, Any]) -> str:
             nodes = result["nodes"]
             scene_index = result.get("defaultScene")
             if scene_index is not None and 0 <= scene_index < len(result["scenes"]):
-                roots = result["scenes"][scene_index]["rootNodes"]
+                roots = []
+                for root in result["scenes"][scene_index]["rootNodes"]:
+                    # Some exporters leave an unlisted parent above a scene root
+                    # (Unity's "tmpParent"); show the model from its real top.
+                    while 0 <= root < len(nodes) and nodes[root].get("parent") is not None:
+                        root = nodes[root]["parent"]
+                    if root not in roots:
+                        roots.append(root)
             else:
                 roots = [node["index"] for node in nodes if node.get("parent") is None]
             budget = 24

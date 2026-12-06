@@ -107,6 +107,13 @@ class GlbInspectTests(unittest.TestCase):
         path = write_glb(self.dir / "car.glb")
         self.assertEqual(glb.external_uris(path), ["Textures/colormap.png"])
 
+    def test_render_shows_node_tree(self):
+        path = write_glb(self.dir / "car.glb")
+        from assetkit import inspect as inspect_mod
+
+        text = inspect_mod.render(inspect_mod.inspect_file(path))
+        self.assertIn("\n  nodes:\n    Car -> Body\n      Wheel_FL\n", text)
+
 
 if __name__ == "__main__":
     unittest.main()

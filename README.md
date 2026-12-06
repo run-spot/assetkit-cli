@@ -77,7 +77,7 @@ assetkit inspect assets/rocket_topA.glb --json
 
 ```text
 rocket_topA.glb  (3d, 6.4 KB)
-  glTF 2 · 2 nodes · 1 meshes · 4 materials · 0 animations · 0 skins
+  glTF 2 · 2 nodes · 1 mesh · 4 materials · 0 animations · 0 skins
   generator: UniGLTF-1.27
   scene: Scene0
   bbox: min [1.5, 0, 1]  max [2.5, 0.8, 2]
