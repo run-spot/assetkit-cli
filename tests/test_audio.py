@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from assetkit import audio, inspect as inspect_mod
+from assetkit_cli import audio, inspect as inspect_mod
 from tests.fixtures import ogg_vorbis_bytes, wav_bytes, write_ogg, write_wav
 
 

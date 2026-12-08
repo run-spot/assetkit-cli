@@ -2,8 +2,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from assetkit import inspect as inspect_mod
-from assetkit import png
+from assetkit_cli import inspect as inspect_mod
+from assetkit_cli import png
 from tests.fixtures import png_bytes, write_png
 
 

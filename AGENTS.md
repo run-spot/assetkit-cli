@@ -10,8 +10,8 @@ Guidelines for coding agents working in `assetkit-cli`.
   ```bash
   PYTHONPATH=src python -m unittest discover -s tests -t . -v
   PYTHONPATH=src python -m compileall -q src scripts
-  PYTHONPATH=src python -m assetkit packs --json > /dev/null
-  PYTHONPATH=src python -m assetkit search rocket --json > /dev/null
+  PYTHONPATH=src python -m assetkit_cli packs --json > /dev/null
+  PYTHONPATH=src python -m assetkit_cli search rocket --json > /dev/null
   ```
 
 - Live network test (downloads ~30 MB from kenney.nl on a cold cache):
@@ -31,7 +31,7 @@ Guidelines for coding agents working in `assetkit-cli`.
    writing `CREDITS.md`.
 2. **No AI-generated or placeholder art.** `assetkit` exists so agents stop
    inventing "AI slop". Never add a code path that synthesises assets.
-3. **The catalog is generated, not hand-edited.** `src/assetkit/data/catalog.json`
+3. **The catalog is generated, not hand-edited.** `src/assetkit_cli/data/catalog.json`
    comes from `scripts/build_catalog.py`, which downloads every pack and records
    real sizes, format counts, and asset names. Curate by editing `CURATED` in the
    script, then run `--write`.
@@ -47,7 +47,7 @@ Guidelines for coding agents working in `assetkit-cli`.
 7. **`inspect` stays dependency-free.** GLB parsing is a pure-Python container
    read; do not shell out to Blender/assimp or import a glTF library.
 
-## Source map (`src/assetkit/`)
+## Source map (`src/assetkit_cli/`)
 
 - `cli.py` — argparse CLI (`packs`, `search`, `fetch`, `inspect`, `cache`), human vs `--json`
   rendering, exit codes.

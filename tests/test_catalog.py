@@ -3,8 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from assetkit.catalog import KINDS, load_catalog, normalize_kind
-from assetkit.errors import CatalogError, UnknownPackError
+from assetkit_cli.catalog import KINDS, load_catalog, normalize_kind
+from assetkit_cli.errors import CatalogError, UnknownPackError
 
 
 class RealCatalogTests(unittest.TestCase):
@@ -13,7 +13,7 @@ class RealCatalogTests(unittest.TestCase):
         cls.catalog = load_catalog()
 
     def test_catalog_is_lightweight(self):
-        from assetkit.catalog import CATALOG_PATH
+        from assetkit_cli.catalog import CATALOG_PATH
 
         self.assertLess(CATALOG_PATH.stat().st_size, 1_000_000, "catalog should stay well under 1 MB")
 

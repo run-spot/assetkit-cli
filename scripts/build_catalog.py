@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build (or verify) ``src/assetkit/data/catalog.json`` from live kenney.nl.
+"""Build (or verify) ``src/assetkit_cli/data/catalog.json`` from live kenney.nl.
 
 Every catalog entry is produced from a real download: the script resolves the
 pack's signed ZIP URL through the same code path ``assetkit fetch`` uses,
@@ -34,9 +34,9 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from assetkit import source  # noqa: E402
-from assetkit.catalog import CATALOG_PATH, Pack, load_catalog  # noqa: E402
-from assetkit.fetch import is_junk  # noqa: E402
+from assetkit_cli import source  # noqa: E402
+from assetkit_cli.catalog import CATALOG_PATH, Pack, load_catalog  # noqa: E402
+from assetkit_cli.fetch import is_junk  # noqa: E402
 
 NAME_CAP = {"3d": 400, "2d": 250, "fx": 250, "audio": 250}
 

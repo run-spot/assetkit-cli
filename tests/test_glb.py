@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from assetkit import glb
+from assetkit_cli import glb
 from tests.fixtures import glb_bytes, simple_gltf_doc, write_glb
 
 
@@ -109,7 +109,7 @@ class GlbInspectTests(unittest.TestCase):
 
     def test_render_shows_node_tree(self):
         path = write_glb(self.dir / "car.glb")
-        from assetkit import inspect as inspect_mod
+        from assetkit_cli import inspect as inspect_mod
 
         text = inspect_mod.render(inspect_mod.inspect_file(path))
         self.assertIn("\n  nodes:\n    Car -> Body\n      Wheel_FL\n", text)
