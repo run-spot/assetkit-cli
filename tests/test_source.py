@@ -4,9 +4,9 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from assetkit import source
-from assetkit.catalog import Pack
-from assetkit.errors import FetchError
+from assetkit_cli import source
+from assetkit_cli.catalog import Pack
+from assetkit_cli.errors import FetchError
 
 PACK = Pack(
     slug="demo-pack",

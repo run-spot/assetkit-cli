@@ -4,9 +4,9 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from assetkit.catalog import Pack
-from assetkit.errors import FetchError, NoMatchError
-from assetkit.fetch import (
+from assetkit_cli.catalog import Pack
+from assetkit_cli.errors import FetchError, NoMatchError
+from assetkit_cli.fetch import (
     extract_pack,
     is_junk,
     matches,

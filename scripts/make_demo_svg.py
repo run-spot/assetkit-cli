@@ -35,7 +35,7 @@ COLORS = {
 
 def run(args: list[str], env: dict[str, str], cwd: Path) -> str:
     result = subprocess.run(
-        [sys.executable, "-m", "assetkit", *args],
+        [sys.executable, "-m", "assetkit_cli", *args],
         cwd=cwd,
         env=env,
         capture_output=True,

@@ -1,0 +1,12 @@
+# Files the sdist must ship on top of the package itself.
+# The sdist has to stay self-testing: `python3 -m unittest discover -s tests -t .`
+# runs from an unpacked sdist, which needs tests/__init__.py and tests/fixtures.py.
+include LICENSE
+include README.md
+include AGENTS.md
+include MANIFEST.in
+recursive-include src *.json
+recursive-include tests *.py
+recursive-include skills *.md
+recursive-include scripts *.py
+recursive-include docs *.svg

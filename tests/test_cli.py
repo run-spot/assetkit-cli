@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from assetkit.cli import main
+from assetkit_cli.cli import main
 from tests.fixtures import write_pack_zip, write_png
 
 

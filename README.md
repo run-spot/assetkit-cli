@@ -10,7 +10,7 @@
 [![Assets: CC0](https://img.shields.io/badge/assets-CC0-2EA043)](https://creativecommons.org/publicdomain/zero/1.0/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-<img src="docs/assets/demo.svg" alt="assetkit terminal session: search for a rocket, fetch two .glb models with their credits, and inspect node names and bounding box" width="100%">
+<img src="https://raw.githubusercontent.com/run-spot/assetkit-cli/main/docs/assets/demo.svg" alt="assetkit terminal session: search for a rocket, fetch two .glb models with their credits, and inspect node names and bounding box" width="100%">
 
 <sub>`search` → `fetch` → `inspect`, captured from a real session. No API keys, no AI, no 1.2 GB corpus clone.</sub>
 

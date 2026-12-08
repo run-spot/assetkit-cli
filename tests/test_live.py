@@ -16,7 +16,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from assetkit.cli import main
+from assetkit_cli.cli import main
 
 LIVE = os.environ.get("ASSETKIT_LIVE") == "1"
 
