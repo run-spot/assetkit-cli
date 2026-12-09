@@ -1,0 +1,69 @@
+name: Publish to PyPI
+
+# First release path (see pickle-wiki wiki/checklists/assetkit-iconkit-publish.md §11):
+#   1. Register a *pending* trusted publisher on PyPI:
+#        Project name: assetkit-cli · Owner: run-spot · Repository: assetkit-cli
+#        Workflow: publish.yml · Environment: pypi
+#   2. Push a tag that matches the package version:  git tag v0.1.0 && git push origin v0.1.0
+# No API token is needed: PyPI exchanges the GitHub OIDC token for an upload token.
+# workflow_dispatch publishes the version on the selected ref without the tag check (use it to
+# retry a failed release from the tagged commit only).
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build sdist and wheel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the build tools
+        run: python -m pip install --upgrade build "twine>=5"
+      - name: Build
+        run: python -m build
+      - name: Check the distribution metadata
+        run: python -m twine check --strict dist/*
+      - name: The sdist must run its own tests
+        run: |
+          mkdir -p "$RUNNER_TEMP/sdist"
+          tar xzf dist/*.tar.gz -C "$RUNNER_TEMP/sdist" --strip-components=1
+          cd "$RUNNER_TEMP/sdist"
+          python -m unittest discover -s tests -t .
+      - name: The tag must match the package version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          version="$(python -c "import sys; sys.path.insert(0, 'src'); import assetkit_cli; print(assetkit_cli.__version__)")"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "tag $GITHUB_REF_NAME does not match assetkit_cli.__version__ $version" >&2
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/assetkit-cli
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Publish
+        uses: pypa/gh-action-pypi-publish@release/v1
